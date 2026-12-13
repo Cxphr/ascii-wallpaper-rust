@@ -48,6 +48,7 @@ impl Raster {
             previous: vec![
                 Cell {
                     glyph: 255,
+                    bg: 0,
                     ink: u32::MAX
                 };
                 COLS * ROWS
@@ -58,13 +59,14 @@ impl Raster {
         })
     }
     pub fn draw(&mut self, canvas: &Canvas) {
-        let bg = canvas.background;
-        if self.background != bg {
-            self.background = bg;
-            self.pixels.fill(0xff000000 | bg);
+        let scene_bg = canvas.background;
+        if self.background != scene_bg {
+            self.background = scene_bg;
+            self.pixels.fill(0xff000000 | scene_bg);
             self.previous.fill(Cell {
                 glyph: 255,
-                ink: u32::MAX,
+                bg: 0,
+                    ink: u32::MAX,
             });
             for tile in &mut self.tiles {
                 tile.key = u64::MAX;
@@ -84,7 +86,8 @@ impl Raster {
                 32
             };
             let ink = if glyph == 32 { 0 } else { cell.ink };
-            let key = ((ink as u64) << 8) | glyph as u64;
+            let bg = cell.bg.checked_sub(1).unwrap_or(scene_bg);
+            let key = ((bg as u64) << 32) | ((ink as u64) << 8) | glyph as u64;
             let slot = (key.wrapping_mul(0x9e3779b97f4a7c15) >> 53) as usize;
             let tile = &mut self.tiles[slot];
             if tile.key != key {

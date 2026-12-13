@@ -1,10 +1,13 @@
 pub const COLS: usize = 240;
 pub const ROWS: usize = 77;
+// Zero inherits the scene background; other values encode RGB + 1.
+pub const CELL_BG_DEFAULT: u32 = 0;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Cell {
     pub glyph: u8,
     pub ink: u32,
+    pub bg: u32,
 }
 
 pub struct Canvas {
@@ -33,6 +36,7 @@ impl Canvas {
             self.cells[y as usize * COLS + x as usize] = Cell {
                 glyph: glyph.clamp(32, 126),
                 ink: ink & 0xffffff,
+                bg: CELL_BG_DEFAULT,
             };
         }
     }

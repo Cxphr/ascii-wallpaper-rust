@@ -204,7 +204,7 @@ fn run() -> Result<(), String> {
                 return Ok(());
             }
             "--help" | "-h" => {
-                println!("AsciiWallpaperRust\n  --preview [--scene art-starry-night] [--play]\n  --desktop [--scene rain-district] [--paused]\n  --background [--scene art-starry-night]\n  --enable-startup [--scene art-starry-night]\n  --disable-startup\n  --list\n  --export --scene c99 --fps 30 --start 0 --frames 1 --format bgra|text [--output file]\n  --snapshot --scene c99 --start 9 --output C99.bmp\n  --bench --frames 120\n  --bench-cache --frames 120\n  --self-test\n  --cache-test");
+                println!("AsciiWallpaperRust\n  --preview [--scene art-starry-night] [--paused]\n  --desktop [--scene rain-district] [--paused]\n  --background [--scene art-starry-night]\n  --enable-startup [--scene art-starry-night]\n  --disable-startup\n  --list\n  --export --scene c99 --fps 30 --start 0 --frames 1 --format bgra|text [--output file]\n  --snapshot --scene c99 --start 9 --output C99.bmp\n  --bench --frames 120\n  --bench-cache --frames 120\n  --self-test\n  --cache-test");
                 return Ok(());
             }
             "--preview" => {
@@ -269,7 +269,7 @@ fn run() -> Result<(), String> {
         None => scene_id("c99")?,
     };
     match mode {
-        "gui" => window::run(scene, desktop, background, paused.unwrap_or(!desktop)),
+        "gui" => window::run(scene, desktop, background, paused.unwrap_or(false)),
         "enable-startup" => startup::set(true, SCENES[scene].id),
         "disable-startup" => startup::set(false, SCENES[scene].id),
         "test" => self_test(),

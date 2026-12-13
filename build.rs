@@ -2,7 +2,10 @@ use std::{env, path::PathBuf, process::Command};
 
 fn main() {
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
-    let files = ["renderer", "horizon", "rose", "bloom_adapter", "bridge"];
+    let files = [
+        "renderer", "horizon", "rose", "bloom_adapter", "bridge",
+        "rose_rotating", "art_creation_of_adam", "art_starry_night",
+    ];
     let mut objects = Vec::new();
     for name in files {
         let source = format!("legacy/{name}.c");

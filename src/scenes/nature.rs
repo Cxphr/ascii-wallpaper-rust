@@ -796,6 +796,7 @@ fn lighthouse(c: &mut Canvas, a: f32) {
             if d < 0.2 {
                 let l = (1. - d / 0.2) * p.falloff;
                 c.cells[p.index] = Cell {
+                    bg: 0,
                     glyph: shade(0.15 + l * 0.35),
                     ink: mix(0x1a2d3c, 0xc2bfa4, l * 0.6),
                 };
@@ -810,6 +811,7 @@ fn lighthouse(c: &mut Canvas, a: f32) {
             let s = (p.base + phase).sin();
             if s > 0.4 {
                 c.cells[p.index] = Cell {
+                    bg: 0,
                     glyph: if s > 0.9 { b'~' } else { b'-' },
                     ink: mix(0x18374b, 0x6e919a, (s * 0.5 + 0.5) * p.height / 40.),
                 };
@@ -999,6 +1001,7 @@ fn koi(c: &mut Canvas, a: f32) {
         };
         if visible {
             c.cells[i] = Cell {
+                bg: 0,
                 glyph: b'~',
                 ink: 0x29474a,
             };

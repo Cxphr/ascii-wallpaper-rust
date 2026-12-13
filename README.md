@@ -2,13 +2,13 @@
 
 # ASCII Wallpaper
 
-Animated ASCII art for Windows. The Rust player renders 19 scenes on a 240 × 77 character grid, including a reworked Starry Night, a C99 scene, and the original Bloom and Event Horizon.
+Animated ASCII art for Windows. The Rust player renders 22 scenes on a 240 × 77 character grid, including a reworked Starry Night, a C99 scene, and the original Bloom and Event Horizon.
 
 ![The new default wallpaper, Starry Night](docs/starry-night.png)
 
 ## Run
 
-Download the Windows x64 ZIP from [Releases](https://github.com/Cxphr/ascii-wallpaper-rust/releases), extract it to a permanent folder, and open `AsciiWallpaperRust.exe`. The app opens on a paused Starry Night preview. Choose a wallpaper from the library and click **Play** to animate it, or click **Use as wallpaper** to start it on the desktop.
+Download the Windows x64 ZIP from [Releases](https://github.com/Cxphr/ascii-wallpaper-rust/releases), extract it to a permanent folder, and open `AsciiWallpaperRust.exe`. The app opens on an animated Starry Night preview. Pick a scene from the library, click **Pause** to stop the preview, or click **Use as wallpaper** to start it on the desktop. Use the `--paused` flag to open a still preview.
 
 - **Start with Windows** saves the selected scene for background playback at your next Windows sign-in. Choose the same switch to turn it off.
 - **Diagnostics** shows presented frames per second, render time, and cache usage. Edit Target FPS (1–60), Speed (0.1–3×), or Cache Hz (1–30), then click **Apply**.
@@ -16,17 +16,17 @@ Download the Windows x64 ZIP from [Releases](https://github.com/Cxphr/ascii-wall
 
 ## Wallpaper gallery
 
-![Contact sheet of the 19 ASCII wallpapers](docs/gallery.jpg)
+![Contact sheet of the previous 19-scene gallery](docs/gallery.jpg)
 
 ![C99 wallpaper with a large ASCII C and a squares program](docs/c99.png)
 
-Most scenes keep a fixed background and animate a few details. Starry Night changes only the ink in seven star centres. The C99 scene retains its source code and execution trace. Decorative captions were removed from the rest of the remade collection.
+The latest source includes three separate 12-second nature loops: **Low Tide**, **Forest After Rain**, and **Sunny Prairie**. It also restores the original Rust Ink Koi, the rotating Wild Rose, the blue C in Creation of Adam, and the animated Starry Night. The C99 scene retains its source code and execution trace.
 
 ## Rendering
 
 The player captures glyphs and colours as it visits sample points in a scene’s loop. It stores one scene at a time, using a base frame and sparse changes when that saves memory. Later visits reuse those samples. Unchanged cells keep their existing pixels, and identical frames skip rendering and repainting. The display uses one copy from a persistent offscreen buffer.
 
-Rust implements the player, cache, renderer, exporter, and 17 scenes. Bloom and Event Horizon still use the original C calculations. The included verification script compares their text and pixels with the previous C build when given a reference executable.
+Rust implements the player, cache, renderer, exporter, and 17 scenes. Bloom, Event Horizon, Wild Rose, Creation of Adam, and Starry Night use their preserved C renderers. The included verification script compares their text and pixels with the previous C build when given a reference executable.
 
 ## Build from source
 
